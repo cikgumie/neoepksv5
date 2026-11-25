@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -10,30 +12,33 @@
   --color-border: var(--border);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-plum: #2a0f3d;
+  --color-plum-2: #4a1a6b;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #0f172a;
-    --primary: #69389b;
+    --background: #fbf9fd;
+    --foreground: #170a24;
+    --primary: #6b2fa0;
     --primary-foreground: #ffffff;
-    --muted: #f8fafc;
-    --muted-foreground: #64748b;
-    --border: #e2e8f0;
+    --muted: #f4eff9;
+    --muted-foreground: #6b6478;
+    --border: #ebe3f3;
     --card: #ffffff;
-    --card-foreground: #0f172a;
+    --card-foreground: #170a24;
   }
   .dark {
-    --background: #09090b;
-    --foreground: #f8fafc;
-    --primary: #845ec2;
+    --background: #0b0610;
+    --foreground: #f6f1fb;
+    --primary: #b07ae6;
     --primary-foreground: #ffffff;
-    --muted: #1e293b;
-    --muted-foreground: #94a3b8;
-    --border: #1e293b;
-    --card: #111113;
-    --card-foreground: #f8fafc;
+    --muted: #19111f;
+    --muted-foreground: #a69cb4;
+    --border: #2a1f35;
+    --card: #130c19;
+    --card-foreground: #f6f1fb;
   }
 }
 
@@ -41,7 +46,275 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ===== Tema & gerakan Neo ePKS ===== */
+@property --ang {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Teks gradien berkilau */
+.text-grad {
+  background-image: linear-gradient(110deg, #6b2fa0, #c026d3, #e11d48, #c026d3, #6b2fa0);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 8s linear infinite;
+}
+.dark .text-grad,
+.text-grad-light {
+  background-image: linear-gradient(110deg, #c084fc, #f472b6, #22d3ee, #f472b6, #c084fc);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 8s linear infinite;
+}
+@keyframes sheen {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+/* Latar plum berjalur seperti kad dashboard sistem */
+.bg-plum-hero {
+  background-color: #1a0826;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 14px, transparent 14px 28px),
+    radial-gradient(900px 500px at 15% -10%, rgba(168, 85, 247, 0.45), transparent 60%),
+    radial-gradient(700px 500px at 100% 20%, rgba(225, 29, 72, 0.28), transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, rgba(6, 182, 212, 0.2), transparent 60%),
+    linear-gradient(180deg, #160620, #2a0f3d 45%, #3d1658);
+}
+.stripes {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 14px, transparent 14px 28px);
+}
+
+/* Butang gradien dengan kilauan */
+.btn-grad {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background: linear-gradient(135deg, #a855f7, #d946ef 50%, #f43f5e);
+  background-size: 160% 160%;
+  box-shadow:
+    0 14px 30px -12px rgba(217, 70, 239, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s,
+    background-position 0.6s;
+}
+.btn-grad:hover {
+  transform: translateY(-3px);
+  background-position: 100% 100%;
+  box-shadow:
+    0 22px 40px -14px rgba(217, 70, 239, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.btn-grad::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  translate: -130% 0;
+  animation: shine 3.6s 1.5s ease-in-out infinite;
+}
+@keyframes shine {
+  55%,
+  100% {
+    translate: 130% 0;
+  }
+}
+
+/* Gumpalan cahaya bergerak */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.drift-1 {
+  animation: drift1 16s ease-in-out infinite alternate;
+}
+.drift-2 {
+  animation: drift2 13s ease-in-out infinite alternate;
+}
+.drift-3 {
+  animation: drift3 19s ease-in-out infinite alternate;
+}
+@keyframes drift1 {
+  to {
+    translate: 120px 80px;
+    scale: 1.2;
+  }
+}
+@keyframes drift2 {
+  to {
+    translate: -100px 60px;
+    scale: 0.85;
+  }
+}
+@keyframes drift3 {
+  to {
+    translate: 60px -90px;
+    scale: 1.15;
+  }
+}
+
+/* Terapung */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+.float-d1 {
+  animation-delay: -2s;
+}
+.float-d2 {
+  animation-delay: -4s;
+}
+@keyframes float {
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+/* Halo konik berputar */
+.halo {
+  background: conic-gradient(from var(--ang), #a855f7, #e11d48, #f59e0b, #06b6d4, #a855f7);
+  animation: angspin 10s linear infinite;
+}
+@keyframes angspin {
+  to {
+    --ang: 360deg;
+  }
+}
+
+/* Bingkai pelangi berputar (kad harga) */
+.ring-spin {
+  background: conic-gradient(from var(--ang), #a855f7, #e11d48, #f59e0b, #06b6d4, #a855f7);
+  animation: angspin 5s linear infinite;
+}
+
+/* Marquee */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: slide 50s linear infinite;
+}
+.track.rev {
+  animation-direction: reverse;
+  animation-duration: 58s;
+}
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+@keyframes slide {
+  to {
+    translate: calc(-50% - 6px) 0;
+  }
+}
+
+/* Titik denyut */
+.ping-dot {
+  animation: pingdot 2s ease-out infinite;
+}
+@keyframes pingdot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(244, 63, 94, 0);
+  }
+}
+
+/* Latar gradien beranjak */
+.pan {
+  background-size: 200% 200%;
+  animation: pan 10s ease-in-out infinite alternate;
+}
+@keyframes pan {
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+/* Sorotan kad ikut tetikus */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.14), transparent 60%);
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+/* Bintang berkelip */
+.twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    scale: 0.5;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+
+.wiggle-hover:hover .wiggle {
+  animation: wig 0.7s ease;
+}
+@keyframes wig {
+  25% {
+    rotate: -12deg;
+    scale: 1.12;
+  }
+  50% {
+    rotate: 9deg;
+    scale: 1.12;
+  }
+  75% {
+    rotate: -5deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

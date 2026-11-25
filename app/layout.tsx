@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next"
+import { Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap"
+})
 
 export const metadata: Metadata = {
   title: "Neo ePKS — Urus lebih mudah. Bimbing lebih bermakna.",
@@ -14,13 +22,13 @@ export const metadata: Metadata = {
     type: "website"
   }
 }
-export const viewport: Viewport = { themeColor: "#faf8fc" }
+export const viewport: Viewport = { themeColor: "#2a0f3d" }
 
 export default function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ms" suppressHydrationWarning>
+    <html lang="ms" suppressHydrationWarning className={jakarta.variable}>
       <body className="min-h-screen bg-background font-sans antialiased text-foreground">
         <ThemeProvider
           attribute="class"
