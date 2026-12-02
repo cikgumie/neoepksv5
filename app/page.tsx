@@ -1259,12 +1259,18 @@ export default function Page() {
                 ))}
               </div>
 
-              <Reveal className="text-center">
+              <Reveal className="flex flex-col items-stretch justify-center gap-3 text-center sm:flex-row sm:items-center">
                 <Link
-                  href="/tutorial"
-                  className="btn-grad inline-flex items-center gap-2 rounded-2xl px-8 py-4 text-sm font-bold"
+                  href="/tutorial#panduan"
+                  className="btn-grad inline-flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-sm font-bold"
                 >
-                  <Video size={18} /> Buka Halaman 10 Video Tutorial Penuh <ArrowRight size={18} />
+                  <Smartphone size={18} /> Panduan Bergambar Setiap Modul <ArrowRight size={18} />
+                </Link>
+                <Link
+                  href="/tutorial#video"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-border bg-card px-8 py-4 text-sm font-bold text-foreground transition-all hover:bg-muted"
+                >
+                  <Video size={18} className="text-primary" /> 10 Video Tutorial Penuh
                 </Link>
               </Reveal>
             </div>

@@ -6,6 +6,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { PanduanLangkah } from "@/components/panduan-langkah"
 import {
   TUTORIAL_VIDEOS,
   TUTORIAL_CATEGORIES,
@@ -19,14 +20,12 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
   ExternalLink,
   Film,
   GraduationCap,
-  Info,
   Play,
   Search,
   Send,
@@ -100,7 +99,7 @@ export default function TutorialPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground overflow-hidden selection:bg-primary/20">
+    <div className="relative min-h-screen bg-background text-foreground overflow-x-clip selection:bg-primary/20">
       {/* Background Decorative Ambient Orbs */}
       <div className="absolute top-[-10%] left-[-10%] w-[45%] h-[45%] rounded-full bg-purple-600/10 dark:bg-purple-900/20 blur-[130px] pointer-events-none" />
       <div className="absolute top-[25%] right-[-10%] w-[35%] h-[35%] rounded-full bg-blue-600/10 dark:bg-blue-900/20 blur-[130px] pointer-events-none" />
@@ -108,248 +107,74 @@ export default function TutorialPage() {
 
       {/* Header Bar */}
       <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto flex h-20 items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight hover:opacity-90 transition-opacity"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-white shadow-lg shadow-primary/20">
-                <GraduationCap size={24} />
-              </span>
-              <span>
-                neo<span className="font-medium">ePKS</span>
-                <span className="text-primary">.</span>
-              </span>
-            </Link>
+        <div className="max-w-7xl mx-auto flex h-20 items-center justify-between gap-3 px-4 sm:px-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xl sm:text-2xl font-extrabold tracking-tight hover:opacity-90 transition-opacity"
+          >
+            <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-primary text-white shadow-lg shadow-primary/20">
+              <GraduationCap size={22} />
+            </span>
+            <span>
+              neo<span className="font-medium">ePKS</span>
+              <span className="text-primary">.</span>
+            </span>
+          </Link>
 
-            <div className="hidden lg:flex items-center gap-2 text-xs font-medium text-muted-foreground border-l border-border pl-6">
-              <Link href="/" className="hover:text-primary transition-colors">
-                Laman Utama
-              </Link>
-              <span>/</span>
-              <span className="text-foreground font-semibold flex items-center gap-1">
-                <Video size={13} className="text-primary" /> Pusat Tutorial
-              </span>
-            </div>
-          </div>
-
-          {/* Quick Nav Links */}
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
-            <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
-              <ArrowLeft size={16} /> Ke Halaman Utama
-            </Link>
-            <Link href="/#fungsi" className="hover:text-primary transition-colors">
-              Fungsi
-            </Link>
-            <Link href="/#jelajah" className="hover:text-primary transition-colors">
-              Jelajah Sistem
-            </Link>
-            <Link href="/#tempahan" className="hover:text-primary transition-colors">
-              Harga
-            </Link>
+            <a href="#panduan" className="hover:text-primary transition-colors">Panduan</a>
+            <a href="#video" className="hover:text-primary transition-colors">Video</a>
+            <a href="#pautan" className="hover:text-primary transition-colors">Pautan</a>
+            <Link href="/" className="hover:text-primary transition-colors">Laman Utama</Link>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
             <a
               href="https://forms.gle/wBc9N9BYVN5FZf3f9"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90"
             >
-              Tempah Sistem <span className="hidden sm:inline bg-primary-foreground/20 px-2 py-0.5 rounded-full text-xs font-bold">RM100</span>
+              Tempah <span className="hidden sm:inline">Sistem RM100</span>
             </a>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16">
-        {/* Hero Section */}
-        <section className="text-center max-w-4xl mx-auto mb-12 md:mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-bold tracking-widest text-primary uppercase shadow-sm mb-6"
-          >
-            <Sparkles size={14} className="text-primary animate-pulse" />
-            10 Video Panduan Lengkap • Langkah Demi Langkah
-          </motion.div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-14">
+        {/* Hero ringkas + menu utama halaman */}
+        <section className="text-center max-w-3xl mx-auto mb-10">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
+            Pusat Tutorial <span className="text-primary">Neo ePKS v5</span>
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Panduan bergambar setiap modul, video tutorial dan pautan penting dalam satu halaman.
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-[1.15]"
-          >
-            Pusat Tutorial & Panduan{" "}
-            <span className="text-primary relative inline-block">
-              Neo ePKS v5
-              <svg
-                className="absolute -bottom-2 left-0 w-full h-3 text-primary/30"
-                viewBox="0 0 100 10"
-                preserveAspectRatio="none"
+          <div className="mt-6 grid grid-cols-3 gap-2 max-w-md mx-auto">
+            {[
+              { href: "#panduan", label: "Panduan", Icon: Smartphone },
+              { href: "#video", label: "Video", Icon: Film },
+              { href: "#pautan", label: "Pautan", Icon: ExternalLink }
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={href}
+                href={href}
+                className="flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-card px-3 py-3 text-xs font-bold text-foreground transition-all hover:border-primary/40 hover:text-primary"
               >
-                <path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" strokeWidth="2" />
-              </svg>
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="mt-6 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto"
-          >
-            Kuasai setiap modul kokurikulum sekolah dengan mudah. Tonton panduan video berstruktur kami daripada
-            persediaan awal pangkalan data sehingga semakan markah PAJSK dan penjanaan laporan A4.
-          </motion.p>
-
-          {/* Quick Metrics Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-muted-foreground"
-          >
-            <div className="flex items-center gap-2 rounded-full bg-card border border-border px-3.5 py-1.5 shadow-xs">
-              <Film size={15} className="text-primary" />
-              <span>
-                <strong className="text-foreground">10</strong> Video Panduan
-              </span>
-            </div>
-            <div className="flex items-center gap-2 rounded-full bg-card border border-border px-3.5 py-1.5 shadow-xs">
-              <Clock size={15} className="text-primary" />
-              <span>
-                Anggaran <strong className="text-foreground">~65 Minit</strong> Kandungan
-              </span>
-            </div>
-            <div className="flex items-center gap-2 rounded-full bg-card border border-border px-3.5 py-1.5 shadow-xs">
-              <CheckCircle2 size={15} className="text-emerald-500" />
-              <span>
-                Format Terkini <strong className="text-foreground">KPM PAJSK</strong>
-              </span>
-            </div>
-          </motion.div>
+                <Icon size={18} className="text-primary" />
+                {label}
+              </a>
+            ))}
+          </div>
         </section>
 
-        {/* Sumber Penting & Pautan */}
-        <section className="max-w-5xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.4 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-          >
-            <a
-              href="https://docs.google.com/spreadsheets/d/1AgeBTwiR6bbCLn6B2mfT290vOmHNcQsXWXkhgBnNOII/copy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col p-5 rounded-2xl border border-border bg-card/50 hover:bg-card hover:border-primary/50 transition-all group shadow-sm hover:shadow-md"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="p-2 rounded-lg bg-primary/10 text-primary">
-                  <Copy size={20} />
-                </span>
-                <h3 className="font-bold text-foreground">Copy System</h3>
-              </div>
-              <p className="text-xs text-muted-foreground mb-4">Salin pangkalan data dan sistem ke Google Drive anda.</p>
-              <span className="text-[10px] font-bold text-primary mt-auto flex items-center gap-1 group-hover:underline">
-                Buka Pautan <ArrowUpRight size={12} />
-              </span>
-            </a>
-
-            <a
-              href="https://youtu.be/nYW3Mnqi98k?si=SzKyAobWNuWoDLsq"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col p-5 rounded-2xl border border-border bg-card/50 hover:bg-card hover:border-primary/50 transition-all group shadow-sm hover:shadow-md"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="p-2 rounded-lg bg-red-500/10 text-red-500">
-                  <Settings size={20} />
-                </span>
-                <h3 className="font-bold text-foreground">Panduan Setup</h3>
-              </div>
-              <p className="text-xs text-muted-foreground mb-4">Video panduan cara-cara setup awal sistem untuk kegunaan sekolah.</p>
-              <span className="text-[10px] font-bold text-red-500 mt-auto flex items-center gap-1 group-hover:underline">
-                Tonton Video <ArrowUpRight size={12} />
-              </span>
-            </a>
-
-            <a
-              href="https://cikgumie.github.io/neoepksv5/preview.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col p-5 rounded-2xl border border-border bg-card/50 hover:bg-card hover:border-emerald-500/50 transition-all group shadow-sm hover:shadow-md"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
-                  <MonitorPlay size={20} />
-                </span>
-                <h3 className="font-bold text-foreground">Demo App</h3>
-              </div>
-              <p className="text-xs text-muted-foreground mb-4">Cuba dan terokai sistem sebenar dalam mode demo percuma.</p>
-              <span className="text-[10px] font-bold text-emerald-500 mt-auto flex items-center gap-1 group-hover:underline">
-                Cuba Demo <ArrowUpRight size={12} />
-              </span>
-            </a>
-
-            <div className="flex flex-col p-5 rounded-2xl border border-border bg-card/50 transition-all shadow-sm">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="p-2 rounded-lg bg-orange-500/10 text-orange-500">
-                  <Smartphone size={20} />
-                </span>
-                <h3 className="font-bold text-foreground">Install di Telefon</h3>
-              </div>
-              <p className="text-xs text-muted-foreground mb-4">Pilih jenis peranti anda untuk tontonan panduan pemasangan Home Screen.</p>
-              <div className="flex items-center gap-2 mt-auto">
-                <a href="https://www.youtube.com/shorts/mRCxS9tbinI" target="_blank" rel="noopener noreferrer" className="flex-1 py-1.5 text-center text-[11px] font-bold rounded-md bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-foreground transition-colors border border-border">iOS</a>
-                <a href="https://www.youtube.com/shorts/pLhvVZLRnMI" target="_blank" rel="noopener noreferrer" className="flex-1 py-1.5 text-center text-[11px] font-bold rounded-md bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-foreground transition-colors border border-border">Android</a>
-              </div>
-            </div>
-
-            <a
-              href="https://t.me/AppSekolahMalaysia/20354"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col p-5 rounded-2xl border border-border bg-card/50 hover:bg-card hover:border-blue-500/50 transition-all group shadow-sm hover:shadow-md"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
-                  <Users size={20} />
-                </span>
-                <h3 className="font-bold text-foreground">Group Support</h3>
-              </div>
-              <p className="text-xs text-muted-foreground mb-4">Sertai perbincangan dan dapatkan bantuan rakan guru komuniti ePKS.</p>
-              <span className="text-[10px] font-bold text-blue-500 mt-auto flex items-center gap-1 group-hover:underline">
-                Sertai Group <ArrowUpRight size={12} />
-              </span>
-            </a>
-
-            <a
-              href="https://t.me/Cikgu_helmi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col p-5 rounded-2xl border border-border bg-card/50 hover:bg-card hover:border-blue-500/50 transition-all group shadow-sm hover:shadow-md"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
-                  <MessageCircle size={20} />
-                </span>
-                <h3 className="font-bold text-foreground">Telegram Cikgu Mie</h3>
-              </div>
-              <p className="text-xs text-muted-foreground mb-4">Ada masalah teknikal? Hubungi terus pembangun sistem secara personal.</p>
-              <span className="text-[10px] font-bold text-blue-500 mt-auto flex items-center gap-1 group-hover:underline">
-                PM Telegram <ArrowUpRight size={12} />
-              </span>
-            </a>
-          </motion.div>
-        </section>
+        {/* Panduan Bergambar Langkah Demi Langkah (Mod Telefon) */}
+        <PanduanLangkah />
 
         {/* Featured / Active Video Cinema Stage */}
-        <section ref={playerRef} className="scroll-mt-24 mb-16">
+        <section id="video" ref={playerRef} className="scroll-mt-24 mb-16">
           <div className="rounded-3xl border border-border bg-card/90 shadow-2xl backdrop-blur-xl overflow-hidden p-4 sm:p-6 md:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left / Top: Responsive Video Player Frame */}
@@ -728,29 +553,38 @@ export default function TutorialPage() {
           )}
         </section>
 
-        {/* Developer / Admin Guide Note (How to replace dummy videos) */}
-        <section className="mb-20">
-          <div className="rounded-3xl border border-dashed border-primary/30 bg-primary/5 p-6 sm:p-8">
-            <div className="flex flex-col sm:flex-row items-start gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary text-white shadow-md">
-                <Info size={24} />
-              </span>
-              <div className="space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-foreground">
-                  Nota Pengurusan: Cara Mengemaskini Video Sebenar
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Semua 10 video di atas kini dipaparkan dengan video dummy YouTube. Apabila video tutorial sebenar
-                  sekolah atau modul anda sudah siap dimuat naik ke YouTube, anda hanya perlu membuka fail:
-                </p>
-                <div className="bg-card border border-border rounded-xl px-4 py-2 font-mono text-xs text-primary font-semibold inline-block">
-                  lib/tutorials.ts
-                </div>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Gantikan nilai <code className="text-primary font-mono font-semibold">youtubeId: &quot;...&quot;</code> pada item yang berkaitan dengan ID video YouTube anda (contohnya daripada pautan <code className="font-mono text-xs">youtube.com/watch?v=XXXXX</code>). Tajuk dan penerangan juga boleh disunting pada bila-bila masa.
-                </p>
-              </div>
-            </div>
+        {/* Pautan Penting (padat) */}
+        <section id="pautan" className="scroll-mt-24 mb-16">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mb-4 flex items-center gap-2">
+            <ExternalLink size={20} className="text-primary" /> Pautan Penting
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {[
+              { href: "https://docs.google.com/spreadsheets/d/1AgeBTwiR6bbCLn6B2mfT290vOmHNcQsXWXkhgBnNOII/copy", label: "Copy System", desc: "Salin sistem ke Google Drive anda", Icon: Copy },
+              { href: "https://youtu.be/nYW3Mnqi98k?si=SzKyAobWNuWoDLsq", label: "Video Setup Awal", desc: "Cara setup sistem untuk sekolah", Icon: Settings },
+              { href: "https://cikgumie.github.io/neoepksv5/preview.html", label: "Demo App", desc: "Cuba sistem dalam mod demo", Icon: MonitorPlay },
+              { href: "https://www.youtube.com/shorts/pLhvVZLRnMI", label: "Install di Android", desc: "Tambah ke Home Screen", Icon: Smartphone },
+              { href: "https://www.youtube.com/shorts/mRCxS9tbinI", label: "Install di iPhone (iOS)", desc: "Tambah ke Home Screen", Icon: Smartphone },
+              { href: "https://t.me/AppSekolahMalaysia/20354", label: "Group Support", desc: "Komuniti guru pengguna ePKS", Icon: Users },
+              { href: "https://t.me/Cikgu_helmi", label: "Telegram Cikgu Mie", desc: "Bantuan teknikal terus", Icon: MessageCircle }
+            ].map(({ href, label, desc, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 transition-all hover:border-primary/40"
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                  <Icon size={17} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-bold text-foreground group-hover:text-primary transition-colors">{label}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{desc}</span>
+                </span>
+                <ArrowUpRight size={15} className="shrink-0 text-muted-foreground group-hover:text-primary" />
+              </a>
+            ))}
           </div>
         </section>
 
